@@ -1,5 +1,9 @@
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
-const DIRECT_BACKEND_URL = 'http://localhost:5000/api';
+const DEFAULT_PROD_BACKEND = 'https://safeher-backend-t1fb.onrender.com';
+const BASE_URL = import.meta.env.VITE_API_URL || 
+  (typeof window !== 'undefined' && window.location.hostname.includes('render.com') ? `${DEFAULT_PROD_BACKEND}/api` : '/api');
+const DIRECT_BACKEND_URL = (typeof window !== 'undefined' && window.location.hostname.includes('render.com'))
+  ? `${DEFAULT_PROD_BACKEND}/api`
+  : 'http://localhost:5000/api';
 
 export async function apiRequest<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('safeher_token');

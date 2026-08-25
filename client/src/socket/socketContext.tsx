@@ -27,7 +27,9 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       return;
     }
 
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || (window.location.port === '5173' ? 'http://localhost:5000' : '/');
+    const DEFAULT_PROD_BACKEND = 'https://safeher-backend-t1fb.onrender.com';
+    const socketUrl = import.meta.env.VITE_SOCKET_URL || 
+      (typeof window !== 'undefined' && window.location.hostname.includes('render.com') ? DEFAULT_PROD_BACKEND : (window.location.port === '5173' ? 'http://localhost:5000' : '/'));
     const newSocket = io(socketUrl, {
       auth: { token },
       reconnection: true,
