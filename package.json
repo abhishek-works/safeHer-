@@ -1,0 +1,24 @@
+﻿{
+  "name": "safeher-monorepo",
+  "version": "1.0.0",
+  "description": "SafeHer — AI-Powered Women Safety Surveillance and Emergency Response System",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:server",
+    "dev:all": "npx concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd server && npm run build && cd ../client && npm run build",
+    "test": "cd server && npm test",
+    "seed": "cd server && npm run seed"
+  },
+  "keywords": [
+    "women-safety",
+    "emergency-response",
+    "ai-surveillance",
+    "socketio",
+    "realtime"
+  ],
+  "author": "SafeHer Team",
+  "license": "MIT"
+}
