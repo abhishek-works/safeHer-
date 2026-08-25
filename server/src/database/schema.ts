@@ -243,5 +243,22 @@ export async function runSchemaMigrations(): Promise<void> {
     }
   }
 
+  // If PostgreSQL, enable Row Level Security on all tables for cloud compliance
+  if (isPg) {
+    const rlsTables = [
+      'users', 'user_profiles', 'police_officers', 'trusted_contacts',
+      'trusted_contact_invitations', 'incidents', 'incident_events',
+      'incident_recipients', 'locations', 'ai_events', 'risk_zones',
+      'historical_incidents', 'police_actions', 'audit_logs'
+    ];
+    for (const t of rlsTables) {
+      try {
+        await db.query(`ALTER TABLE ${t} ENABLE ROW LEVEL SECURITY;`);
+      } catch (err) {
+        // Ignored if already enabled
+      }
+    }
+  }
+
   logger.info('Database schema and indexes initialized successfully.');
 }

@@ -21,11 +21,16 @@ class DatabaseManager implements DatabaseClient {
   async init(): Promise<void> {
     if (ENV.DATABASE_URL && !ENV.DATABASE_URL.includes('sqlite')) {
       try {
-        logger.info('Attempting PostgreSQL connection...');
+        const isSslNeeded = process.env.NODE_ENV === 'production' || 
+          ENV.DATABASE_URL.includes('supabase.co') || 
+          ENV.DATABASE_URL.includes('pooler.supabase.com') ||
+          ENV.DATABASE_URL.includes('sslmode=require') ||
+          ENV.DATABASE_URL.includes('render.com');
+
         const pool = new Pool({
           connectionString: ENV.DATABASE_URL,
-          connectionTimeoutMillis: 3000,
-          ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+          connectionTimeoutMillis: 10000,
+          ssl: isSslNeeded ? { rejectUnauthorized: false } : false
         });
 
         // Test connection
