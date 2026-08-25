@@ -22,10 +22,10 @@ async function bootstrap() {
 
     socketHub.init(server, ENV.CORS_ORIGIN);
 
-    // 3. Start Listening
-    server.listen(ENV.PORT, () => {
+    // 3. Start Listening on 0.0.0.0 (required for Render / Cloud container routing)
+    server.listen(ENV.PORT, '0.0.0.0', () => {
       logger.info(`==================================================`);
-      logger.info(` SafeHer Server Live on http://localhost:${ENV.PORT}`);
+      logger.info(` SafeHer Server Live on http://0.0.0.0:${ENV.PORT}`);
       logger.info(` Real-time Socket.IO Hub Ready on port ${ENV.PORT}`);
       logger.info(` AI Mode: ${ENV.AI_PROVIDER.toUpperCase()} | Dispatch: ${ENV.POLICE_DISPATCH_PROVIDER.toUpperCase()}`);
       logger.info(`==================================================`);

@@ -5,9 +5,6 @@ import { hashPassword } from '../../utils/crypto.js';
 import { logger } from '../../utils/logger.js';
 
 export async function runDatabaseSeed(): Promise<void> {
-  await db.init();
-  await runSchemaMigrations();
-
   logger.info('Checking if database needs seeding...');
   const userCheck = await db.query('SELECT COUNT(*) as count FROM users');
   const count = parseInt(userCheck.rows[0]?.count || '0', 10);

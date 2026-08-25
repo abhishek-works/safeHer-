@@ -2,9 +2,23 @@ import { db } from '../config/database.js';
 import { logger } from '../utils/logger.js';
 
 export async function runSchemaMigrations(): Promise<void> {
-  logger.info('Executing database schema migrations...');
-
   const isPg = db.isPostgres();
+
+  try {
+    const tableCheck = await db.query(
+      isPg
+        ? "SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users' LIMIT 1"
+        : "SELECT 1 FROM sqlite_master WHERE type='table' AND name='users' LIMIT 1"
+    );
+    if (tableCheck.rows.length > 0) {
+      logger.info('Database schema is already up to date.');
+      return;
+    }
+  } catch (checkErr) {
+    // Proceed with full migration if check fails
+  }
+
+  logger.info('Executing database schema migrations...');
 
   const createTablesSql = `
     -- 1. Users table

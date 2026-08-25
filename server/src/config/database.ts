@@ -19,6 +19,10 @@ class DatabaseManager implements DatabaseClient {
   private isPg: boolean = false;
 
   async init(): Promise<void> {
+    if (this.pgPool || this.sqliteDb) {
+      return;
+    }
+
     if (ENV.DATABASE_URL && !ENV.DATABASE_URL.includes('sqlite')) {
       try {
         const isSslNeeded = process.env.NODE_ENV === 'production' || 
